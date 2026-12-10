@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TimeSync.date - Global Time Zone Converter & Meeting Planner</title>
+  <meta name="description" content="Free online time zone converter and cross-timezone meeting planner. Compare multiple cities simultaneously, find overlapping working hours, and copy meeting times in one click." />
+  <link rel="canonical" href="https://timesync.date/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="flex items-center space-x-2">
+        <span class="bg-blue-600 text-white font-bold px-2.5 py-1 rounded-lg text-lg">TS</span>
+        <span class="text-xl font-bold tracking-tight text-slate-900">TimeSync<span class="text-blue-600">.date</span></span>
+      </a>
+      <nav class="hidden sm:flex space-x-6 text-sm font-medium text-slate-600">
+        <a href="#planner" class="hover:text-blue-600">Meeting Planner</a>
+        <a href="#guide" class="hover:text-blue-600">How to Use</a>
+        <a href="#faq" class="hover:text-blue-600">FAQ</a>
+        <a href="about.html" class="hover:text-blue-600">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Tool Section -->
+  <main id="planner" class="max-w-5xl mx-auto px-4 py-8">
+    <div class="text-center mb-8">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-3">World Time Zone Converter & Meeting Planner</h1>
+      <p class="text-slate-600 max-w-2xl mx-auto">Drag the slider to shift time across all cities simultaneously. Green badges indicate overlapping business hours (9:00 AM – 6:00 PM).</p>
+    </div>
+
+    <!-- Control Bar -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="citySelect" class="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="America/New_York">New York (EST/EDT)</option>
+            <option value="America/Los_Angeles">Los Angeles (PST/PDT)</option>
+            <option value="America/Chicago">Chicago (CST/CDT)</option>
+            <option value="Europe/London">London (GMT/BST)</option>
+            <option value="Europe/Berlin">Berlin / Paris (CET/CEST)</option>
+            <option value="Asia/Dubai">Dubai (GST)</option>
+            <option value="Asia/Kolkata">Mumbai / New Delhi (IST)</option>
+            <option value="Asia/Singapore">Singapore (SGT)</option>
+            <option value="Asia/Shanghai">Shanghai / Beijing (CST)</option>
+            <option value="Asia/Tokyo">Tokyo (JST)</option>
+            <option value="Australia/Sydney">Sydney (AEST/AEDT)</option>
+            <option value="UTC">UTC (Coordinated Universal Time)</option>
+          </select>
+          <button onclick="addSelectedCity()" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">+ Add City</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="resetToNow()" class="border border-slate-300 hover:bg-slate-100 text-slate-700 text-sm font-medium px-3 py-2 rounded-lg transition">Reset to Now</button>
+          <button onclick="copySummary()" id="copyBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2 rounded-lg transition">Copy Meeting Invite</button>
+        </div>
+      </div>
+
+      <!-- Time Offset Slider -->
+      <div class="pt-4">
+        <div class="flex justify-between text-xs font-medium text-slate-500 mb-2">
+          <span>-12 Hours</span>
+          <span id="offsetLabel" class="text-blue-600 font-semibold">Current Live Time (0h offset)</span>
+          <span>+12 Hours</span>
+        </div>
+        <input type="range" id="timeSlider" min="-720" max="720" step="15" value="0" oninput="updateOffset(this.value)" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-blue-600" />
+      </div>
+    </div>
+
+    <!-- Cities List -->
+    <div id="citiesContainer" class="space-y-3"></div>
+
+    <!-- SEO & Guide Content -->
+    <section id="guide" class="mt-16 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-6">
+      <h2 class="text-2xl font-bold text-slate-900">How to Schedule Cross-Time Zone Meetings Effortlessly</h2>
+      <p class="text-slate-600 leading-relaxed">
+        Coordinating remote teams, client calls, and international webinars across multiple continents often leads to scheduling confusion—especially during Daylight Saving Time (DST) transitions. <strong>TimeSync.date</strong> uses the official IANA Time Zone Database directly in your browser to calculate exact local times without manual math.
+      </p>
+      <div class="grid sm:grid-cols-3 gap-4 pt-2">
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+          <h3 class="font-semibold text-slate-900 mb-1">1. Add Participant Cities</h3>
+          <p class="text-sm text-slate-600">Select cities from North America, Europe, Asia, or Oceania to build your custom comparison board.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+          <h3 class="font-semibold text-slate-900 mb-1">2. Slide to Find Golden Hours</h3>
+          <p class="text-sm text-slate-600">Move the time slider in 15-minute increments until all locations display green "Business Hours" badges.</p>
+        </div>
+        <div class="p-4 bg-slate-50 rounded-xl border border-slate-100">
+          <h3 class="font-semibold text-slate-900 mb-1">3. One-Click Invite Copy</h3>
+          <p class="text-sm text-slate-600">Click "Copy Meeting Invite" to paste a clean, formatted multi-timezone summary into Slack, Email, or Calendar.</p>
+        </div>
+      </div>
+
+      <h3 class="text-xl font-bold text-slate-900 pt-4">Common Global Time Differences Reference</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-slate-700">
+              <th class="py-2.5 px-3">Conversion Pair</th>
+              <th class="py-2.5 px-3">Standard Difference</th>
+              <th class="py-2.5 px-3">Best Overlap Window (Business Hours)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100 text-slate-600">
+            <tr>
+              <td class="py-2.5 px-3 font-medium">New York (EST) to London (GMT)</td>
+              <td class="py-2.5 px-3">London is +5 hours ahead</td>
+              <td class="py-2.5 px-3">09:00 – 13:00 EST / 14:00 – 18:00 GMT</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">San Francisco (PST) to New York (EST)</td>
+              <td class="py-2.5 px-3">New York is +3 hours ahead</td>
+              <td class="py-2.5 px-3">09:00 – 15:00 PST / 12:00 – 18:00 EST</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">London (GMT) to Singapore (SGT)</td>
+              <td class="py-2.5 px-3">Singapore is +8 hours ahead</td>
+              <td class="py-2.5 px-3">09:00 – 11:00 GMT / 17:00 – 19:00 SGT</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-3 font-medium">New York (EST) to Mumbai (IST)</td>
+              <td class="py-2.5 px-3">India is +10.5 hours ahead</td>
+              <td class="py-2.5 px-3">08:00 – 10:30 EST / 18:30 – 21:00 IST</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="mt-8 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5">
+      <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>
+      <div>
+        <h3 class="font-semibold text-slate-900">Does TimeSync.date automatically adjust for Daylight Saving Time (DST)?</h3>
+        <p class="text-sm text-slate-600 mt-1">Yes. All conversions rely on your browser's built-in Internationalization API backed by the official IANA timezone database, which automatically accounts for regional DST rules.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-slate-900">Is my schedule or location data stored on your servers?</h3>
+        <p class="text-sm text-slate-600 mt-1">No. TimeSync.date runs 100% locally in your web browser. Your selected cities are saved only in your browser's local storage for your convenience.</p>
+      </div>
+      <div>
+        <h3 class="font-semibold text-slate-900">How are "Business Hours" calculated?</h3>
+        <p class="text-sm text-slate-600 mt-1">Standard working hours are highlighted in green between 9:00 AM and 6:00 PM local time, early/late hours (7:00–9:00 AM and 6:00–9:00 PM) in amber, and night hours in slate gray.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-16">
+    <div class="max-w-5xl mx-auto px-4 py-8 flex flex-col sm:flex-row justify-between items-center text-sm text-slate-500 gap-4">
+      <div>&copy; <span id="year"></span> TimeSync.date. All rights reserved.</div>
+      <div class="flex space-x-6">
+        <a href="about.html" class="hover:text-slate-900">About Us</a>
+        <a href="privacy.html" class="hover:text-slate-900">Privacy Policy</a>
+        <a href="terms.html" class="hover:text-slate-900">Terms of Service</a>
+        <a href="contact.html" class="hover:text-slate-900">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const defaultCities = [
+      { id: 'America/New_York', label: 'New York' },
+      { id: 'Europe/London', label: 'London' },
+      { id: 'Asia/Singapore', label: 'Singapore' },
+      { id: 'Asia/Tokyo', label: 'Tokyo' }
+    ];
+
+    let cities = JSON.parse(localStorage.getItem('timesync_cities')) || defaultCities;
+    let offsetMinutes = 0;
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function saveCities() {
+      localStorage.setItem('timesync_cities', JSON.stringify(cities));
+    }
+
+    function addSelectedCity() {
+      const select = document.getElementById('citySelect');
+      const tz = select.value;
+      const label = select.options[select.selectedIndex].text.split(' (')[0];
+      if (!cities.some(c => c.id === tz)) {
+        cities.push({ id: tz, label });
+        saveCities();
+        render();
+      }
+    }
+
+    function removeCity(tz) {
+      if (cities.length <= 1) return;
+      cities = cities.filter(c => c.id !== tz);
+      saveCities();
+      render();
+    }
+
+    function updateOffset(val) {
+      offsetMinutes = parseInt(val, 10);
+      const hrs = (offsetMinutes / 60).toFixed(2).replace(/\.00$/, '');
+      const label = document.getElementById('offsetLabel');
+      if (offsetMinutes === 0) {
+        label.textContent = 'Current Live Time (0h offset)';
+      } else {
+        label.textContent = `Shifted by ${offsetMinutes > 0 ? '+' : ''}${hrs} hours`;
+      }
+      render();
+    }
+
+    function resetToNow() {
+      document.getElementById('timeSlider').value = 0;
+      updateOffset(0);
+    }
+
+    function getStatusBadge(hour) {
+      if (hour >= 9 && hour < 18) {
+        return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-emerald-100 text-emerald-800">Business Hours</span>';
+      } else if ((hour >= 7 && hour < 9) || (hour >= 18 && hour < 21)) {
+        return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-amber-100 text-amber-800">Flexible Hours</span>';
+      }
+      return '<span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-slate-100 text-slate-600">Off Hours</span>';
+    }
+
+    function render() {
+      const container = document.getElementById('citiesContainer');
+      const targetDate = new Date(Date.now() + offsetMinutes * 60000);
+      container.innerHTML = '';
+
+      cities.forEach(city => {
+        const timeStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: city.id,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(targetDate);
+
+        const dateStr = new Intl.DateTimeFormat('en-US', {
+          timeZone: city.id,
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric'
+        }).format(targetDate);
+
+        const hour24 = parseInt(new Intl.DateTimeFormat('en-US', {
+          timeZone: city.id,
+          hour: 'numeric',
+          hour12: false
+        }).format(targetDate), 10);
+
+        const tzShort = new Intl.DateTimeFormat('en-US', {
+          timeZone: city.id,
+          timeZoneName: 'short'
+        }).formatToParts(targetDate).find(p => p.type === 'timeZoneName')?.value || '';
+
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-xl border border-slate-200 p-4 sm:px-6 flex items-center justify-between shadow-sm hover:border-blue-300 transition';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h3 class="text-lg font-bold text-slate-900">${city.label}</h3>
+              <span class="text-xs font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${tzShort}</span>
+              ${getStatusBadge(hour24)}
+            </div>
+            <p class="text-sm text-slate-500 mt-1">${city.id} &bull; ${dateStr}</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 tabular-nums">${timeStr}</div>
+            <button onclick="removeCity('${city.id}')" title="Remove city" class="text-slate-400 hover:text-red-500 p-1 text-lg">&times;</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function copySummary() {
+      const targetDate = new Date(Date.now() + offsetMinutes * 60000);
+      const lines = ['Proposed Meeting Time (via TimeSync.date):'];
+      cities.forEach(city => {
+        const formatted = new Intl.DateTimeFormat('en-US', {
+          timeZone: city.id,
+          weekday: 'short',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZoneName: 'short'
+        }).format(targetDate);
+        lines.push(`- ${city.label}: ${formatted}`);
+      });
+      navigator.clipboard.writeText(lines.join('\n')).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = 'Copy Meeting Invite', 2000);
+      });
+    }
+
+    render();
+    setInterval(() => {
+      if (offsetMinutes === 0) render();
+    }, 15000);
+  </script>
+</body>
+</html>
