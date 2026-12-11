@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GMT to EST Converter - Greenwich Mean Time to Eastern Time | TimeSync.date</title>
+  <meta name="description" content="Convert Greenwich Mean Time (GMT/UTC) to US Eastern Standard Time (EST) instantly. Live London & New York clocks, time calculator, and 24-hour conversion table." />
+  <link rel="canonical" href="https://timesync.date/gmt-to-est.html" />
+  <style>
+    :root { --bg: #0f172a; --card: #1e293b; --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --border: #334155; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 30px; }
+    header a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.25rem; }
+    header nav a { font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 16px; }
+    header nav a:hover { color: var(--accent); }
+    h1 { font-size: 2rem; margin-bottom: 10px; color: var(--accent); }
+    .subtitle { color: var(--muted); margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 30px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .tz-label { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); font-weight: 600; }
+    .clock { font-size: 2.2rem; font-weight: 700; margin: 8px 0; font-variant-numeric: tabular-nums; }
+    .date-str { color: var(--muted); font-size: 0.95rem; }
+    .converter-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 32px; }
+    .converter-box h2 { font-size: 1.25rem; margin-bottom: 16px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    input[type="time"] { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 10px 14px; border-radius: 8px; font-size: 1.1rem; }
+    .result-banner { background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.3); padding: 14px 18px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; margin-bottom: 32px; }
+    th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: rgba(15, 23, 42, 0.6); color: var(--accent); font-size: 0.9rem; }
+    tr:last-child td { border-bottom: none; }
+    .article h2 { font-size: 1.35rem; margin: 24px 0 10px; }
+    .article p { color: #cbd5e1; margin-bottom: 14px; }
+    .related { margin-top: 32px; padding: 20px; background: var(--card); border-radius: 12px; border: 1px solid var(--border); }
+    .related h3 { margin-bottom: 12px; font-size: 1.1rem; }
+    .related a { color: var(--accent); text-decoration: none; margin-right: 18px; display: inline-block; margin-bottom: 6px; }
+    footer { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--muted); margin: 0 10px; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/">TimeSync.date</a>
+      <nav>
+        <a href="/">World Clock</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <h1>GMT to EST Time Converter</h1>
+    <p class="subtitle">Convert Greenwich Mean Time (London / UTC+0) to US Eastern Standard Time (New York / UTC-5).</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="tz-label">Greenwich Mean Time (GMT)</div>
+        <div class="clock" id="gmt-clock">--:--:--</div>
+        <div class="date-str" id="gmt-date">Loading...</div>
+      </div>
+      <div class="card">
+        <div class="tz-label">Eastern Standard Time (EST)</div>
+        <div class="clock" id="est-clock">--:--:--</div>
+        <div class="date-str" id="est-date">Loading...</div>
+      </div>
+    </div>
+
+    <div class="converter-box">
+      <h2>Quick GMT to EST Time Calculator</h2>
+      <div class="controls">
+        <label for="gmt-input">Select GMT Time:</label>
+        <input type="time" id="gmt-input" value="14:00" />
+        <div class="result-banner" id="calc-result">02:00 PM GMT = 09:00 AM EST</div>
+      </div>
+    </div>
+
+    <h2 style="margin-bottom: 14px;">GMT to EST 24-Hour Conversion Chart</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Greenwich Mean Time (GMT)</th>
+          <th>Eastern Standard Time (EST)</th>
+          <th>Transatlantic Notes</th>
+        </tr>
+      </thead>
+      <tbody id="chart-body"></tbody>
+    </table>
+
+    <div class="article">
+      <h2>GMT to EST Time Difference Explained</h2>
+      <p>Eastern Standard Time (EST) is <strong>5 hours behind</strong> Greenwich Mean Time (GMT). During US Daylight Saving Time (EDT, March–November), Eastern Time is <strong>4 hours behind</strong> GMT.</p>
+      <h2>London & New York Financial Market Overlap</h2>
+      <p>The London Stock Exchange and New York Stock Exchange overlap between <strong>1:00 PM and 4:30 PM GMT</strong>, which corresponds to <strong>8:00 AM to 11:30 AM EST</strong>.</p>
+    </div>
+
+    <div class="related">
+      <h3>Popular Time Zone Converters</h3>
+      <a href="/est-to-ist.html">EST to IST Converter</a>
+      <a href="/pst-to-est.html">PST to EST Converter</a>
+      <a href="/">Global World Clock</a>
+    </div>
+
+    <footer>
+      <a href="/">Home</a>
+      <a href="/about.html">About</a>
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Service</a>
+      <a href="/contact.html">Contact</a>
+      <p style="margin-top: 10px;">&copy; 2026 TimeSync.date. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script>
+    function updateClocks() {
+      const now = new Date();
+      document.getElementById('gmt-clock').textContent = now.toLocaleTimeString('en-GB', { timeZone: 'UTC', hour12: true });
+      document.getElementById('gmt-date').textContent = now.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
+      document.getElementById('est-clock').textContent = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour12: true });
+      document.getElementById('est-date').textContent = now.toLocaleDateString('en-US', { timeZone: 'America/New_York', weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' });
+    }
+    setInterval(updateClocks, 1000);
+    updateClocks();
+
+    function format12(totalMinutes) {
+      let dayShift = '';
+      if (totalMinutes < 0) { totalMinutes += 1440; dayShift = ' (-1 Day)'; }
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 === 0 ? 12 : h % 12;
+      return `${String(h12).padStart(2, '0')}:${String(m).padStart(2, '0')} ${ampm}${dayShift}`;
+    }
+
+    const input = document.getElementById('gmt-input');
+    const result = document.getElementById('calc-result');
+    function calculateCustom() {
+      const [hh, mm] = input.value.split(':').map(Number);
+      const gmtMins = hh * 60 + mm;
+      const estMins = gmtMins - 300; // -5 hours standard offset
+      result.textContent = `${format12(gmtMins)} GMT = ${format12(estMins)} EST`;
+    }
+    input.addEventListener('input', calculateCustom);
+    calculateCustom();
+
+    const tbody = document.getElementById('chart-body');
+    for (let h = 0; h < 24; h++) {
+      const gmtM = h * 60;
+      const estM = gmtM - 300;
+      let note = 'Standard hours';
+      if (h >= 13 && h <= 17) note = 'Prime London-New York business overlap';
+      const row = `<tr><td>${format12(gmtM)} GMT</td><td>${format12(estM)} EST</td><td>${note}</td></tr>`;
+      tbody.insertAdjacentHTML('beforeend', row);
+    }
+  </script>
+</body>
+</html>
